@@ -157,12 +157,42 @@ h2 .hash{color:var(--purple)}
 }
 .social:hover{border-color:var(--neon);color:var(--neon);box-shadow:0 0 18px rgba(0,255,156,.2);transform:translateY(-2px)}
 
+/* ===== matrix rain ===== */
+#matrix{position:fixed;inset:0;z-index:0;opacity:.10;pointer-events:none}
+/* ===== glitch RGB ===== */
+@keyframes glitch{
+  0%,90%,100%{transform:none}
+  91%{transform:translate(-3px,1px) skewX(-5deg);filter:hue-rotate(60deg)}
+  93%{transform:translate(3px,-1px) skewX(4deg)}
+  95%{transform:translate(-1px,2px) skewX(-3deg);filter:hue-rotate(-60deg)}
+  97%{transform:translate(2px,-2px)}
+}
+h1{animation:flicker 4s infinite, glitch 7s infinite}
+/* ===== reveal on scroll ===== */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+/* ===== card shine ===== */
+.card::after{
+  content:"";position:absolute;top:-60%;left:-80%;width:50%;height:220%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.09),transparent);
+  transform:rotate(15deg);transition:left .8s ease;pointer-events:none;
+}
+.card:hover::after{left:130%}
+/* ===== term scanline ===== */
+.term{position:relative}
+@keyframes scan{0%{top:-12%}100%{top:112%}}
+.term::after{
+  content:"";position:absolute;left:0;right:0;height:90px;pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(0,255,156,.07),transparent);
+  animation:scan 5s linear infinite;
+}
 footer{border-top:1px solid var(--border);padding:28px 0;text-align:center;color:var(--dim);font-size:.78rem}
 footer .g{color:var(--neon)}
 </style>
 </head>
 <body>
 <div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+<canvas id="matrix"></canvas>
 
 <nav>
   <div class="wrap">
@@ -197,10 +227,7 @@ footer .g{color:var(--neon)}
     <h2><span class="hash">#</span> about.txt</h2>
     <p class="sub">--human-readable</p>
     <div class="about-box">
-      Halo! Gua <b>ShellVerseID</b> — orang yang lebih betah di <b>terminal</b> daripada di GUI.
-      Ngoprek <b>Termux</b> di HP, <b>Linux</b> di mesin, nulis script <b>Bash</b> buat otomatisasi,
-      dan bangun sesuatu pakai <b>Python</b> sama <b>Node.js</b>.
-      Buat gua, layar hitam + kursor kedip itu bukan scary — itu <b>playground</b>.
+      Halo! Gua <b>ShellVerseID</b> — anonymous yang lebih betah di <b>terminal</b> daripada di GUI. Ngoprek di shell, <b>Linux</b> di mesin, nulis script <b>Bash</b> buat otomatisasi, dan bangun sesuatu pakai <b>Python</b> sama <b>Node.js</b>. Buat gua, layar hitam + kursor kedip itu bukan scary — itu <b>menantang</b>.
     </div>
     <div class="stats">
       <div class="stat"><div class="n" data-count="24/7">0</div><div class="l">terminal always on</div></div>
